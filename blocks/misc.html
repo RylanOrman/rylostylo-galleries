@@ -1,0 +1,96 @@
+<!-- Rylostylo galleries. The list updates itself from Pixieset, so you never need to edit this. -->
+<div class="rylo-gal" data-page="misc"></div>
+
+<style>
+.rylo-gal{
+  --card:#d48508; --cols:3;
+  display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  gap:clamp(12px,4.2vw,59px); max-width:1500px; margin:0 auto; min-height:60vh; align-content:start;
+}
+@media (max-width:900px){ .rylo-gal{ --cols:2 } }
+.rylo-gal .rg-card{
+  position:relative; display:block; aspect-ratio:412/635; border-radius:10px; overflow:hidden;
+  container-type:inline-size; text-decoration:none!important; color:#fff!important; background:rgba(255,255,255,.04);
+}
+.rylo-gal .rg-card.rg-soon{ background:none }
+.rylo-gal .rg-card img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;
+}
+.rylo-gal .rg-info{
+  position:absolute; left:0; right:0; bottom:10.5%; display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.rylo-gal h4.rg-title{
+  box-sizing:border-box; width:max-content; min-width:62%; max-width:min(76%,310px); min-height:clamp(54px,23cqw,95px);
+  display:flex; align-items:center; justify-content:center; margin:0!important;
+  padding:clamp(6px,3cqw,14px) clamp(8px,4cqw,17px); border-radius:10px; background:var(--card);
+  font-family:var(--heading-font-font-family,inherit); font-size:clamp(12.5px,4.5cqw,18.5px)!important; line-height:1.18!important;
+  color:#fff!important; text-align:center; text-wrap:balance; overflow-wrap:break-word;
+}
+.rylo-gal .rg-btn{
+  padding:clamp(4px,1.5cqw,7px) clamp(16px,11cqw,46px); border-radius:99px; background:var(--card); color:#fff;
+  font-family:var(--body-font-font-family,inherit); font-size:clamp(11px,2.6cqw,13px); line-height:1.2; white-space:nowrap;
+  transition:filter .2s;
+}
+.rylo-gal a.rg-card:hover img{ transform:scale(1.035) }
+.rylo-gal a.rg-card:hover .rg-btn{ filter:brightness(1.15) }
+.rylo-gal a.rg-card:focus-visible{ outline:3px solid #fff; outline-offset:3px }
+@media (min-width:901px){ /* desktop sizes come from "style" in extras.json */
+  .rylo-gal h4.rg-title{ max-width:88%; font-size:max(14px,var(--title,5.9cqw))!important; min-height:25cqw }
+  .rylo-gal .rg-btn{ font-size:max(12px,var(--btn,3.7cqw)); padding:2cqw 11cqw }
+}
+@container (max-width:260px){ /* phones: keep the label low so it hides less of the photo */
+  .rylo-gal .rg-info{ bottom:6% }
+  .rylo-gal h4.rg-title{ max-width:90%; min-height:44px }
+}
+@media (prefers-reduced-motion:reduce){ .rylo-gal .rg-card img{ transition:none } }
+</style>
+
+<script>
+(function(){
+  var LIST='https://raw.githubusercontent.com/RylanOrman/rylostylo-galleries/main/albums.json';
+  var CAT='https://images.squarespace-cdn.com/content/v1/695a2c16e162ec00d884e6d8/e031dd88-48ee-41e8-8388-5c62269ce89d/Rodeo+Cat+Color+TRANSPARENT+CAM+BACKGROUND.png?format=750w';
+  // Backup copy, only used if the live list can't be reached.
+  var BACKUP={"misc":[{"title":"Landscape","url":"https://rylostylo.pixieset.com/landscape/","cover":"https://images.pixieset.com/714897811/377798db0eb41e511e00bdc4a0d86373-cover.jpg","pos":"51% 65%"},{"title":"Astro","url":"https://rylostylo.pixieset.com/astro/","cover":"https://images.pixieset.com/193897811/e577a02f44c84e340c7438edbcdc2fea-cover.jpg"},{"title":"Wildlife","url":"https://rylostylo.pixieset.com/wildlife/","cover":"https://images.pixieset.com/883897811/e967710e541560e82183c2fb8da3be0a-cover.jpg","pos":"50% 39%"}],"style":{"--title":"5.9cqw","--btn":"3.7cqw"}};
+
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text; return e; }
+
+  function card(a,i){
+    var live=/^https:\/\/rylostylo\.pixieset\.com\//.test(a.url||'');
+    var c=el(live?'a':'div','rg-card'+(live?'':' rg-soon'));
+    if(live) c.href=a.url;
+    var img=el('img');
+    img.alt=''; img.decoding='async'; img.loading=i<3?'eager':'lazy';
+    img.onerror=function(){
+      var small=img.src.replace('-cover.','-large.');
+      if(img.src===CAT) return;
+      img.src=small!==img.src?small:CAT;
+    };
+    var z=/^([\d.]+)% ([\d.]+)% ([\d.]+)$/.exec(a.pos||'');   // "x% y% zoom"
+    if(z){
+      img.style.objectPosition=z[1]+'% '+z[2]+'%';
+      img.style.inset='auto'; img.style.width=img.style.height=z[3]*100+'%';
+      img.style.left=(1-z[3])*z[1]+'%'; img.style.top=(1-z[3])*z[2]+'%';
+    }else if(/^[\w.% ]{1,20}$/.test(a.pos||'')) img.style.objectPosition=a.pos;
+    img.src=/^https:\/\/images\.pixieset\.com\//.test(a.cover||'')?a.cover:CAT;
+    var info=el('div','rg-info');
+    info.append(el('h4','rg-title',a.title),el('span','rg-btn',live?(a.locked?'\uD83D\uDD12\uFE0E ':'')+'View Gallery':'Coming Soon'));
+    c.append(img,info);
+    return c;
+  }
+
+  function draw(data){
+    document.querySelectorAll('.rylo-gal').forEach(function(box){
+      var list=data[box.dataset.page]||[];
+      for(var k in data.style||{}) if(/^--[a-z]+$/.test(k)) box.style.setProperty(k,data.style[k]);
+      if(list.length) box.replaceChildren.apply(box,list.map(card));
+    });
+  }
+
+  var stop=new AbortController(), timer=setTimeout(function(){ stop.abort(); },4000);
+  fetch(LIST,{signal:stop.signal})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(draw)
+    .catch(function(){ draw(BACKUP); })
+    .finally(function(){ clearTimeout(timer); });
+})();
+</script>
