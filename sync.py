@@ -37,7 +37,8 @@ class Links(HTMLParser):
         elif self._href is not None:
             cover = COVER.search(attrs.get("style") or "")
             if cover:
-                self._cover = "https:" + cover[1]
+                # The list shows a 640px copy; "-cover" is the full-size one Pixieset uses on the album page.
+                self._cover = "https:" + cover[1].replace("-large.", "-cover.")
 
     def handle_data(self, data):
         if self._href is not None:
