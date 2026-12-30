@@ -1,0 +1,26 @@
+name: Sync galleries
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 12 * * *" # once a day, early morning Pacific
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sync.py
+      - name: Save changes
+        run: |
+          git diff --quiet albums.json && exit 0
+          git config user.name "gallery-sync"
+          git config user.email "gallery-sync@users.noreply.github.com"
+          git commit -m "Sync galleries from Pixieset" albums.json
+          git push
