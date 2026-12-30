@@ -329,7 +329,7 @@
    "date": "2025-11-22",
    "url": "https://rylostylo.pixieset.com/f1lasvegas112225/",
    "cover": "https://images.pixieset.com/897479701/2dea8c90b8ed776b6846d49d5daecc51-cover.jpg",
-   "pos": "51% 63%"
+   "pos": "67% 100% 1.25"
   },
   {
    "title": "Assorted Exotic Cars - Summer/25",
@@ -370,7 +370,8 @@
    "date": "2025-10-20",
    "url": "https://rylostylo.pixieset.com/bumperstudiosession102025/",
    "cover": "https://images.pixieset.com/970479701/0f5f8ed02f4323faee9ab61e36e86950-cover.jpg",
-   "locked": true
+   "locked": true,
+   "pos": "44%"
   },
   {
    "title": "CHS Baccalaureate's 25' - 6/8/25",
@@ -388,7 +389,8 @@
    "title": "CHS Prom 25' - 4/26/25",
    "date": "2025-04-26",
    "url": "https://rylostylo.pixieset.com/chsprom2542625/",
-   "cover": "https://images.pixieset.com/181479701/b21e3ef5f04ec57107cbe21c2dfbfc35-cover.png"
+   "cover": "https://images.pixieset.com/181479701/b21e3ef5f04ec57107cbe21c2dfbfc35-cover.png",
+   "pos": "58%"
   }
  ],
  "portraits": [
