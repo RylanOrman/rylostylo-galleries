@@ -3,7 +3,7 @@ name: Sync galleries
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 12 * * *" # once a day, early morning Pacific
+    - cron: "23 */3 * * *" # every 3 hours
 
 permissions:
   contents: write

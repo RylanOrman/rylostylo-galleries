@@ -19,22 +19,25 @@ DELAY = 1.5  # seconds between requests; Pixieset's robots.txt asks for at least
 
 ALBUM = re.compile(r"^(?:https://rylostylo\.pixieset\.com)?/([a-z0-9_-]+)/$", re.I)
 LISTED = re.compile(r"^(.*\S)\s+([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?, (\d{4})$")
+COVER = re.compile(r"url\(['\"]?(?:https:)?(//images\.pixieset\.com/[^'\")\s]+)")
 IN_TITLE = re.compile(r"(\d{1,2}/\d{1,2}/\d{2})$")
 
 
 class Links(HTMLParser):
-    """Collects (href, text) for each link, plus the og:image."""
+    """Collects (href, text, cover) for each link. Covers are inline background images."""
 
     def __init__(self):
         super().__init__()
-        self.links, self.cover, self._href, self._text = [], "", None, []
+        self.links, self._href, self._text, self._cover = [], None, [], ""
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a":
-            self._href, self._text = attrs.get("href") or "", []
-        elif tag == "meta" and attrs.get("property") == "og:image":
-            self.cover = attrs.get("content") or ""
+            self._href, self._text, self._cover = attrs.get("href") or "", [], ""
+        elif self._href is not None:
+            cover = COVER.search(attrs.get("style") or "")
+            if cover:
+                self._cover = "https:" + cover[1]
 
     def handle_data(self, data):
         if self._href is not None:
@@ -42,7 +45,7 @@ class Links(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "a" and self._href is not None:
-            self.links.append((self._href, " ".join(" ".join(self._text).split())))
+            self.links.append((self._href, " ".join(" ".join(self._text).split()), self._cover))
             self._href = None
 
 
@@ -56,9 +59,9 @@ def fetch(url):
 
 
 def parse_listing(page):
-    """Albums on one folder page: {slug: (title, date)}. Undated albums get "" and sort last."""
+    """Albums on one folder page: {slug: (title, date, cover)}. Undated albums get "" and sort last."""
     found = {}
-    for href, text in page.links:
+    for href, text, cover in page.links:
         slug, listed = ALBUM.match(href), LISTED.match(text)
         if not slug or not text:
             continue
@@ -68,7 +71,7 @@ def parse_listing(page):
             date = datetime.strptime(f"{listed[2]} {listed[3]}", "%B %d %Y").strftime("%Y-%m-%d")
         elif IN_TITLE.search(text):
             date = datetime.strptime(IN_TITLE.search(text)[1], "%m/%d/%y").strftime("%Y-%m-%d")
-        found[slug[1]] = (title.replace("Senior Night", "SN"), date)
+        found[slug[1]] = (title.replace("Senior Night", "SN"), date, cover)
     return found
 
 
@@ -82,26 +85,20 @@ def read_folder(folder):
     return albums
 
 
-def cover_of(slug):
-    url = fetch(f"{SITE}/{slug}/").cover
-    url = "https:" + url if url.startswith("//") else url
-    return url if url.startswith("https://images.pixieset.com/") else ""
-
-
 def key(title):
     return re.sub(r"[^a-z0-9]", "", title.lower())
 
 
-def merge(found, old, get_cover):
+def merge(found, old):
     """New list, newest first. Raises if Pixieset looks broken, so a bad read never empties the site."""
     before = [a for a in old if a.get("url")]
     if not found or len(found) < len(before) / 2:
         raise SystemExit(f"Pixieset returned {len(found)} albums, the site has {len(before)}. Nothing was changed.")
     old_covers = {a["url"]: a.get("cover", "") for a in before}
     out = []
-    for slug, (title, date) in found.items():
+    for slug, (title, date, cover) in found.items():
         url = f"{SITE}/{slug}/"
-        out.append({"title": title, "date": date, "url": url, "cover": get_cover(slug) or old_covers.get(url, "")})
+        out.append({"title": title, "date": date, "url": url, "cover": cover or old_covers.get(url, "")})
     return sorted(out, key=lambda a: a["date"], reverse=True)
 
 
@@ -112,7 +109,7 @@ def main():
     for name, folder in FOLDERS.items():
         old = data.get(name, [])
         known = {a["url"] for a in old if a.get("url")}
-        albums = merge(read_folder(folder), old, cover_of)
+        albums = merge(read_folder(folder), old)
         for a in albums:
             pos = extras["crop"].get(a["url"].rstrip("/").rsplit("/", 1)[1])
             if pos:
