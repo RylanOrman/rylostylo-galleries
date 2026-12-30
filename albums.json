@@ -67,13 +67,15 @@
    "title": "CHS JV Volleyball - 9/24/26",
    "date": "2026-09-24",
    "url": "https://rylostylo.pixieset.com/chsjvvolleyball92426/",
-   "cover": "https://images.pixieset.com/928300421/6222facf16c75e6a8cb1b540b2d173fc-cover.jpg"
+   "cover": "https://images.pixieset.com/928300421/6222facf16c75e6a8cb1b540b2d173fc-cover.jpg",
+   "pos": "49% 25%"
   },
   {
    "title": "CHS VAR Football - 9/18/26",
    "date": "2026-09-18",
    "url": "https://rylostylo.pixieset.com/chsvarfootball91826/",
-   "cover": "https://images.pixieset.com/269348221/d7c3a62cb8b56d0b734bdaae35716269-cover.jpg"
+   "cover": "https://images.pixieset.com/269348221/d7c3a62cb8b56d0b734bdaae35716269-cover.jpg",
+   "pos": "49% 49%"
   },
   {
    "title": "CHS VAR Football - 9/11/26",
@@ -103,7 +105,8 @@
    "title": "CHS Wrestling - 1/15/26",
    "date": "2026-01-15",
    "url": "https://rylostylo.pixieset.com/chswrestling11526/",
-   "cover": "https://images.pixieset.com/092615801/57bef5d547d713926b37c91fe956cd9d-cover.jpg"
+   "cover": "https://images.pixieset.com/092615801/57bef5d547d713926b37c91fe956cd9d-cover.jpg",
+   "pos": "44% 40%"
   },
   {
    "title": "CHS Girls Flag Football - 1/12/26",
@@ -223,7 +226,8 @@
    "title": "CHS Girls Basketball SN - 2/15/25",
    "date": "2025-02-15",
    "url": "https://rylostylo.pixieset.com/chsgirlsbasketballseniornight21525/",
-   "cover": "https://images.pixieset.com/256669701/58d599cab6721c61f4042c753e9ef3c5-cover.jpg"
+   "cover": "https://images.pixieset.com/256669701/58d599cab6721c61f4042c753e9ef3c5-cover.jpg",
+   "pos": "47% 39%"
   },
   {
    "title": "CHS Boys Wrestling SN - 1/30/25",
@@ -247,7 +251,8 @@
    "title": "CHS Girls Basketball - 1/17/25",
    "date": "2025-01-17",
    "url": "https://rylostylo.pixieset.com/chsgirlsbasketball11725/",
-   "cover": "https://images.pixieset.com/592669701/6bafe3594cee0dd7ac78f139481e948f-cover.jpg"
+   "cover": "https://images.pixieset.com/592669701/6bafe3594cee0dd7ac78f139481e948f-cover.jpg",
+   "pos": "51% 31%"
   },
   {
    "title": "CHS Boys Wrestling - 1/15/25",
@@ -259,13 +264,15 @@
    "title": "CHS Girls Basketball - 1/8/25",
    "date": "2025-01-08",
    "url": "https://rylostylo.pixieset.com/chsgirlsbasketball1825/",
-   "cover": "https://images.pixieset.com/390669701/d4db4e5fb2c1994c0ad6eaba08e44040-cover.jpg"
+   "cover": "https://images.pixieset.com/390669701/d4db4e5fb2c1994c0ad6eaba08e44040-cover.jpg",
+   "pos": "50% 89%"
   },
   {
    "title": "CHS Girls Flag Football - 12/11/24",
    "date": "2024-12-11",
    "url": "https://rylostylo.pixieset.com/chsgirlsflagfootball121124/",
-   "cover": "https://images.pixieset.com/260669701/c00e00e7b1ec9e125c12e7a8cddd171b-cover.jpg"
+   "cover": "https://images.pixieset.com/260669701/c00e00e7b1ec9e125c12e7a8cddd171b-cover.jpg",
+   "pos": "50% 60%"
   },
   {
    "title": "CHS Football - 10/11/24",
@@ -283,13 +290,15 @@
    "title": "CHS Girls Volleyball - 10/1/24",
    "date": "2024-10-01",
    "url": "https://rylostylo.pixieset.com/chsgirlsvolleyball10124/",
-   "cover": "https://images.pixieset.com/628569701/2faced491eb24f199782e9592617a166-cover.jpg"
+   "cover": "https://images.pixieset.com/628569701/2faced491eb24f199782e9592617a166-cover.jpg",
+   "pos": "51% 31%"
   },
   {
    "title": "CHS Girls JV Volleyball - 10/1/24",
    "date": "2024-10-01",
    "url": "https://rylostylo.pixieset.com/chsgirlsjvvolleyball10124/",
-   "cover": "https://images.pixieset.com/757569701/04f64aa251e97bd8b11e5e71e2b34202-cover.jpg"
+   "cover": "https://images.pixieset.com/757569701/04f64aa251e97bd8b11e5e71e2b34202-cover.jpg",
+   "pos": "52% 41%"
   },
   {
    "title": "CHS Girls Volleyball - 9/17/24",
@@ -307,5 +316,154 @@
  "style": {
   "--title": "5.9cqw",
   "--btn": "3.7cqw"
- }
+ },
+ "auto": [
+  {
+   "title": "Big Rock Classic Car Show - 6/6/26",
+   "date": "2026-06-06",
+   "url": "https://rylostylo.pixieset.com/bigrockclassiccarshow6626/",
+   "cover": "https://images.pixieset.com/241209611/ed245d94e99c7e30a26f561cb9c5a5a4-cover.jpg"
+  },
+  {
+   "title": "F1 Las Vegas - 11/22/25",
+   "date": "2025-11-22",
+   "url": "https://rylostylo.pixieset.com/f1lasvegas112225/",
+   "cover": "https://images.pixieset.com/897479701/2dea8c90b8ed776b6846d49d5daecc51-cover.jpg",
+   "pos": "51% 63%"
+  },
+  {
+   "title": "Assorted Exotic Cars - Summer/25",
+   "date": "2025-07-22",
+   "url": "https://rylostylo.pixieset.com/assortedexoticcarssummer25/",
+   "cover": "https://images.pixieset.com/747479701/0099e490eabbdde8943d8e3e6760200a-cover.jpg",
+   "pos": "50% 59%"
+  },
+  {
+   "title": "Big Rock Classic Car Show - 6/7/25",
+   "date": "2025-06-07",
+   "url": "https://rylostylo.pixieset.com/bigrockclassiccarshow6725/",
+   "cover": "https://images.pixieset.com/417479701/56cbb4579ec75794201a7edcfa180bf4-cover.jpg"
+  }
+ ],
+ "events": [
+  {
+   "title": "Woodinville Candle Co. Event Evening - 11/20/26",
+   "date": "2026-11-20",
+   "url": "https://rylostylo.pixieset.com/woodinvillecandlecoeventevening112026/",
+   "cover": "https://images.pixieset.com/067620921/4b9f4aa6185fd4942a5ffa322420d6ee-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "CHS 2026 Graduation - 6/12/26",
+   "date": "2026-06-12",
+   "url": "https://rylostylo.pixieset.com/chs2026graduation61226/",
+   "cover": "https://images.pixieset.com/386778611/a6b4dfb6fc9584d89a8266950b78b654-cover.jpg"
+  },
+  {
+   "title": "CHS Baccalaureate's 26' - 6/7/26",
+   "date": "2026-06-07",
+   "url": "https://rylostylo.pixieset.com/chsbaccalaureates266726/",
+   "cover": "https://images.pixieset.com/384455611/186a568ffa67a4359bc4af35fd37419e-cover.jpg"
+  },
+  {
+   "title": "Bumper Studio Session - 10/20/25",
+   "date": "2025-10-20",
+   "url": "https://rylostylo.pixieset.com/bumperstudiosession102025/",
+   "cover": "https://images.pixieset.com/970479701/0f5f8ed02f4323faee9ab61e36e86950-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "CHS Baccalaureate's 25' - 6/8/25",
+   "date": "2025-06-08",
+   "url": "https://rylostylo.pixieset.com/chsbaccalaureates256825/",
+   "cover": "https://images.pixieset.com/366479701/ee5990e8c74fb31a5bcad2725c2f0a23-cover.jpg"
+  },
+  {
+   "title": "DECA Valley Closed Pickleball - 5/10/25",
+   "date": "2025-05-10",
+   "url": "https://rylostylo.pixieset.com/decavalleyclosedpickleball51025/",
+   "cover": "https://images.pixieset.com/513479701/e9d43dbf2bbe14448e0296a4fc3cb679-cover.jpg"
+  },
+  {
+   "title": "CHS Prom 25' - 4/26/25",
+   "date": "2025-04-26",
+   "url": "https://rylostylo.pixieset.com/chsprom2542625/",
+   "cover": "https://images.pixieset.com/181479701/b21e3ef5f04ec57107cbe21c2dfbfc35-cover.png"
+  }
+ ],
+ "portraits": [
+  {
+   "title": "Maile & Amos - 9/17/26",
+   "date": "2026-09-17",
+   "url": "https://rylostylo.pixieset.com/maileandamos/",
+   "cover": "https://images.pixieset.com/203688721/86ae0b4614a3f706e1460348e018ca1e-cover.png",
+   "pos": "48% 82%",
+   "locked": true
+  },
+  {
+   "title": "Kristin Senior Photos - 9/9/26",
+   "date": "2026-09-09",
+   "url": "https://rylostylo.pixieset.com/kristinseniorportraits/",
+   "cover": "https://images.pixieset.com/354567321/09e4f54ff6dd8fa8d9568539767cce43-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "Ella Tetons - 7/30/26",
+   "date": "2026-07-30",
+   "url": "https://rylostylo.pixieset.com/ellatetons-1/",
+   "cover": "https://images.pixieset.com/490838321/6dc2c17cea96de17fbe52459214bf24b-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "Lynx Senior Photos - 7/24/26",
+   "date": "2026-07-24",
+   "url": "https://rylostylo.pixieset.com/lynxseniorportraits/",
+   "cover": "https://images.pixieset.com/235991021/17c604556a1a18be57f574f07c209289-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "Eva & Khloe - 5/22/26",
+   "date": "2026-05-22",
+   "url": "https://rylostylo.pixieset.com/evaandkhloe/",
+   "cover": "https://images.pixieset.com/017616021/3eb21fb64e8c986ab24a5ac3aa2f6cee-cover.jpg",
+   "pos": "51% 55%",
+   "locked": true
+  },
+  {
+   "title": "Reece & Mckenna - 8/9/25",
+   "date": "2025-08-09",
+   "url": "https://rylostylo.pixieset.com/reeceandmckenna/",
+   "cover": "https://images.pixieset.com/352096701/532e532e7960a82dd01a0d36b917e381-cover.jpg",
+   "locked": true
+  },
+  {
+   "title": "Alicia & Jayden - 9/20/24",
+   "date": "2024-09-20",
+   "url": "https://rylostylo.pixieset.com/aliciaandjayden/",
+   "cover": "https://images.pixieset.com/496966701/a0f1a7e356edc24398f308dd2093a2bc-cover.jpg",
+   "locked": true
+  }
+ ],
+ "misc": [
+  {
+   "title": "Landscape",
+   "date": "",
+   "url": "https://rylostylo.pixieset.com/landscape/",
+   "cover": "https://images.pixieset.com/714897811/377798db0eb41e511e00bdc4a0d86373-cover.jpg",
+   "pos": "51% 65%"
+  },
+  {
+   "title": "Astro",
+   "date": "",
+   "url": "https://rylostylo.pixieset.com/astro/",
+   "cover": "https://images.pixieset.com/193897811/e577a02f44c84e340c7438edbcdc2fea-cover.jpg"
+  },
+  {
+   "title": "Wildlife",
+   "date": "",
+   "url": "https://rylostylo.pixieset.com/wildlife/",
+   "cover": "https://images.pixieset.com/883897811/e967710e541560e82183c2fb8da3be0a-cover.jpg",
+   "pos": "50% 39%"
+  }
+ ]
 }
