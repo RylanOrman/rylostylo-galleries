@@ -3,7 +3,8 @@ name: Sync galleries
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 */3 * * *" # every 3 hours
+    - cron: "5 9,21 * * *" # 9:05am and 9:05pm; GitHub delays or skips jobs set for exactly :00
+      timezone: "America/Los_Angeles"
 
 permissions:
   contents: write

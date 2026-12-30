@@ -13,5 +13,9 @@
  },
  "crop": {
   "chsvarvolleyballsn102826": "57%"
+ },
+ "style": {
+  "--title": "5.9cqw",
+  "--btn": "3.7cqw"
  }
 }

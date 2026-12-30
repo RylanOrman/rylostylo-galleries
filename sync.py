@@ -123,6 +123,7 @@ def main():
         soon = [p for p in extras["coming_soon"].get(name, []) if key(p["title"]) not in live]
         data[name] = sorted(albums + soon, key=lambda a: a["date"], reverse=True)
         print(f"{name}: {len(albums)} albums, {len(soon)} coming soon")
+    data["style"] = extras.get("style", {})
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
 
 

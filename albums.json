@@ -303,5 +303,9 @@
    "url": "https://rylostylo.pixieset.com/chsfootball9624/",
    "cover": "https://images.pixieset.com/794569701/f7c2779a6cb507e17c1a3ccacc2978c5-cover.jpg"
   }
- ]
+ ],
+ "style": {
+  "--title": "5.9cqw",
+  "--btn": "3.7cqw"
+ }
 }
