@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 sync.py
       - name: Save changes
+        if: ${{ !cancelled() }} # one failed page must not hold back the rest
         run: |
           git diff --quiet albums.json && exit 0
           git config user.name "gallery-sync"
